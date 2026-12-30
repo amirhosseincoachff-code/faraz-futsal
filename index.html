@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARAZ FUTSAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#fff;font-family:Tahoma,sans-serif}
+header{background:#191a1e;padding:25px 20px;border-bottom:2px solid #d72638}
+header h1{margin:0;color:#e32d40;letter-spacing:2px}
+header p{color:#aaa;font-size:12px}
+main{padding:20px;max-width:600px;margin:auto}
+h2{font-size:19px}
+.welcome{background:linear-gradient(135deg,#292a30,#17181b);padding:22px;border-radius:15px;margin-bottom:20px}
+.welcome strong{color:#e32d40}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#202126;border:1px solid #34353b;border-radius:13px;padding:18px 12px}
+.card small{color:#aaa}
+.card b{display:block;font-size:22px;margin-top:12px;color:#e32d40}
+button{background:#24252b;color:white;border:1px solid #444;padding:13px;border-radius:9px;font-family:inherit;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+nav button.active{background:#bd2637;border-color:#bd2637}
+.panel{background:#202126;border-radius:13px;padding:18px;margin-top:15px;min-height:130px}
+.item{padding:12px 0;border-bottom:1px solid #38393e;color:#ddd}
+footer{text-align:center;color:#777;font-size:11px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>FARAZ FUTSAL</h1>
+<p>سامانه هوشمند آکادمی فوتسال فراز</p>
+</header>
+<main>
+<section class="welcome">
+<h2>به خانواده <strong>فراز</strong> خوش آمدید ⚽</h2>
+<p>خانه‌ای برای بازیکنان، والدین و مربیان</p>
+</section>
+<h2>داشبورد باشگاه</h2>
+<div class="cards">
+<div class="card"><small>تعداد بازیکنان</small><b>۶۰ نفر</b></div>
+<div class="card"><small>وضعیت شهریه</small><b>مدیریت</b></div>
+<div class="card"><small>برنامه تمرین</small><b>مشاهده</b></div>
+<div class="card"><small>اطلاعیه‌ها</small><b>باشگاه</b></div>
+</div>
+<nav>
+<button class="active" onclick="show('home',this)">خانه</button>
+<button onclick="show('training',this)">تمرین</button>
+<button onclick="show('fees',this)">شهریه</button>
+<button onclick="show('attendance',this)">حضور و غیاب</button>
+<button onclick="show('profile',this)">پروفایل</button>
+<button onclick="show('messages',this)">ارتباط</button>
+</nav>
+<section class="panel" id="panel">
+<h2>به فراز خوش آمدید</h2>
+<p>از بخش‌های بالا برای مشاهده امکانات استفاده کنید.</p>
+</section>
+</main>
+<footer>FARAZ FUTSAL ACADEMY</footer>
+<script>
+const pages={
+home:['خانه','به سامانه باشگاه فوتسال فراز خوش آمدید.'],
+training:['برنامه تمرین','برنامه جلسات تمرینی در این قسمت نمایش داده می‌شود.'],
+fees:['شهریه و پرداخت‌ها','مشاهده شهریه، پرداخت‌ها و بدهی بازیکن.'],
+attendance:['حضور و غیاب','ثبت وضعیت حاضر، غایب، موجه و با تأخیر.'],
+profile:['پروفایل بازیکن','اطلاعات فردی و ورزشی بازیکن.'],
+messages:['ارتباط با مربی','ارتباط با مربیان و مدیریت باشگاه.']
+};
+function show(page,btn){
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('panel').innerHTML='<h2>'+pages[page][0]+'</h2><p>'+pages[page][1]+'</p>';
+}
+</script>
+</body>
+</html>
